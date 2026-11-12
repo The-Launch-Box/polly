@@ -1,13 +1,39 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { AppChrome } from "@/components/os-nav/AppChrome";
+import { ClearSilentAttempt } from "@/components/ClearSilentAttempt";
+import {
+  SILENT_ATTEMPT_COOKIE,
+  safeCallbackUrl,
+  shouldRetryInteractive,
+} from "@/lib/silent-auth";
 
 export const metadata: Metadata = {
   title: "Unauthorized · The Launch Box",
   description: "You do not have permission to access this page.",
 };
 
-export default function UnauthorizedPage() {
+export const dynamic = "force-dynamic";
+
+function first(value: string | string[] | undefined): string | undefined {
+  if (Array.isArray(value)) return value[0];
+  return value;
+}
+
+export default async function UnauthorizedPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const silentCookie = (await cookies()).get(SILENT_ATTEMPT_COOKIE)?.value;
+  if (shouldRetryInteractive(first(params.error), silentCookie)) {
+    const callbackUrl = safeCallbackUrl(silentCookie, "https://polly.local");
+    redirect(`/signin?interactive=1&callbackUrl=${encodeURIComponent(callbackUrl)}`);
+  }
+
   return (
     <AppChrome>
     <main className="flex flex-1 items-center justify-center bg-background px-4 py-16 text-foreground">
@@ -22,6 +48,7 @@ export default function UnauthorizedPage() {
           companies.
         </p>
 
+        <ClearSilentAttempt />
         <div className="mt-8">
           <Link
             href="/"

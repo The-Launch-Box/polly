@@ -139,9 +139,9 @@ npm run dev
    - [http://localhost:3000/admin/forms](http://localhost:3000/admin/forms), or
    - the homepage → **Admin — create & manage surveys**
 
-3. You are redirected to the sign-in page. Click **Microsoft Entra ID** (or **Sign in with Microsoft**).
+3. You are redirected to sign-in. If this browser already has a Microsoft work session, Polly continues without asking for a password. Otherwise the Microsoft sign-in page opens.
 
-4. Complete login in the browser with your work Microsoft account.
+4. Complete login in the browser with your work Microsoft account when that page appears.
 
 5. After OAuth redirects back, you land in the admin area (Surveys, Submissions, etc.).
 

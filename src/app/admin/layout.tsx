@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { AdminNavLink } from "@/components/admin/AdminNavLink";
 import { AppChrome } from "@/components/os-nav/AppChrome";
+import { PortalSession } from "@/components/admin/PortalSession";
 import { auth } from "@/auth";
 import { can } from "@/lib/authz";
 import type { SessionActor } from "@/lib/authz";
@@ -13,7 +14,7 @@ export default async function AdminLayout({
   const session = await auth();
 
   if (!session?.user) {
-    redirect("/api/auth/signin?callbackUrl=/admin/submissions");
+    redirect("/signin");
   }
 
   const actor: SessionActor = {
@@ -39,6 +40,7 @@ export default async function AdminLayout({
           <AdminNavLink href="/admin/platform">Platform</AdminNavLink>
         )}
       </nav>
+      <PortalSession email={session.user.email} />
       {children}
     </AppChrome>
   );

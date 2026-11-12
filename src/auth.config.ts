@@ -26,7 +26,12 @@ export const authConfig = {
   trustHost: true,
   session: { strategy: "jwt" },
   pages: {
-    // Other AccessDenied cases (missing oid, provisioning failure, etc.)
+    // Unauthenticated admin visits land here and try a silent Microsoft
+    // session before the normal sign-in.
+    signIn: "/signin",
+    // AccessDenied (unregistered domain, missing oid, provisioning failure).
+    // A silent prompt=none failure is also sent here as OAuthCallbackError;
+    // that page sends the person on to an interactive sign-in.
     error: "/unauthorized",
   },
   callbacks: {
