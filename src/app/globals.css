@@ -124,6 +124,51 @@
   color-scheme: dark;
 }
 
+/* Dashboard hero ground, the same blueprint the operating system home uses. */
+.os-hero-blueprint {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-tlb-muted-dark) 4.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-tlb-muted-dark) 4.5%, transparent) 1px,
+      transparent 1px
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><g stroke='%238b949e' stroke-opacity='0.16' stroke-width='1'><line x1='80' y1='73' x2='80' y2='87'/><line x1='73' y1='80' x2='87' y2='80'/></g></svg>"),
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--color-tlb-orange) 13%, transparent),
+      transparent 68%
+    );
+  background-size: 40px 40px, 40px 40px, 160px 160px, 900px 560px;
+  background-position: 0 0, 0 0, 0 0, center -180px;
+  background-repeat: repeat, repeat, repeat, no-repeat;
+}
+
+.os-hero-blueprint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 110% 90% at 50% 30%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+html.light .os-hero-blueprint::after {
+  background: radial-gradient(
+    ellipse 110% 90% at 50% 30%,
+    transparent 55%,
+    rgba(140, 150, 165, 0.1) 100%
+  );
+}
+
 html.light,
 html.light .tlb-shell {
   color-scheme: light;
