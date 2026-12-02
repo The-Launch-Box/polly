@@ -20,7 +20,7 @@ import {
 import { formatDuration, type QuestionInsight, type SurveyInsights } from "@/lib/survey-insights";
 
 const CHART_PALETTE = [
-  "#FF6600",
+  "#FF6400",
   "#8b949e",
   "#58a6ff",
   "#f0f6fc",
@@ -129,7 +129,7 @@ export function SurveyInsightsDashboard({
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="avgSeconds" name="Average" fill="#FF6600" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="avgSeconds" name="Average" fill="#FF6400" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="minSeconds" name="Min" fill="#6e7681" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="maxSeconds" name="Max" fill="#8b949e" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -151,8 +151,8 @@ export function SurveyInsightsDashboard({
               >
                 <defs>
                   <linearGradient id="responseFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#FF6600" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#FF6600" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#FF6400" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#FF6400" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#30363d" />
@@ -182,7 +182,7 @@ export function SurveyInsightsDashboard({
                   type="monotone"
                   dataKey="count"
                   name="Responses"
-                  stroke="#FF6600"
+                  stroke="#FF6400"
                   fill="url(#responseFill)"
                   strokeWidth={2}
                 />
@@ -496,7 +496,7 @@ function QuestionInsightCard({
                   <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke="#8b949e" />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} stroke="#8b949e" width={28} />
                   <Tooltip contentStyle={TOOLTIP_STYLE} />
-                  <Bar dataKey="count" name="Responses" fill="#FF6600" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="count" name="Responses" fill="#FF6400" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -526,7 +526,7 @@ function QuestionInsightCard({
                     "Time",
                   ]}
                 />
-                <Bar dataKey="seconds" fill="#FF6600" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="seconds" fill="#FF6400" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -647,7 +647,7 @@ function ResponseTimingHeatmap({
                       <div
                         className="flex h-8 items-center justify-center rounded-md text-[10px] font-medium tabular-nums"
                         style={{
-                          backgroundColor: `rgba(255, 102, 0, ${intensity})`,
+                          backgroundColor: `rgba(255, 100, 0, ${intensity})`,
                           color: intensity > 0.55 ? "#ffffff" : "#8b949e",
                         }}
                         title={`${formatDuration(ms)} on Q${question.order}`}
@@ -703,7 +703,7 @@ function SubmissionTimingBars({
               "Time",
             ]}
           />
-          <Bar dataKey="seconds" fill="#FF6600" radius={[0, 4, 4, 0]} />
+          <Bar dataKey="seconds" fill="#FF6400" radius={[0, 4, 4, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
