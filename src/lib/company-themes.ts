@@ -33,7 +33,7 @@ const TLB_SANS =
 
 /** Dark operating surface shared with os.thelaunchbox.com. */
 const TLB_DARK_COLORS: CompanyTheme["colors"] = {
-  primary: "#FF6600",
+  primary: "#FF6400",
   accent: "#FF844D",
   background: "#0d1117",
   surface: "#161b22",
@@ -77,8 +77,8 @@ export const COMPANY_THEMES: CompanyTheme[] = [
     logoHeight: 0,
     fontFamily: TLB_SANS,
     colors: {
-      primary: "#FF6600",
-      accent: "#FF6600",
+      primary: "#FF6400",
+      accent: "#FF6400",
       background: "#ffffff",
       surface: "#ffffff",
       text: "#000000",
@@ -98,7 +98,7 @@ export const COMPANY_THEMES: CompanyTheme[] = [
     logoHeight: 0,
     fontFamily: TLB_SANS,
     colors: {
-      primary: "#FF6600",
+      primary: "#FF6400",
       accent: "#FF844D",
       background: "#000000",
       surface: "#1A1A1A",
